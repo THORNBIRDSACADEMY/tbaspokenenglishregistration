@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thorn Birds Academy - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .admin-toggle {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .admin-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .course-info {
+            background: #f8f9fa;
+            padding: 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item strong {
+            display: block;
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .info-item span {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .form-section {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+            background: #20BA5A;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .contact-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: #6c757d;
+            margin: 5px 0;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            padding: 40px 30px;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .admin-login h2 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logo-upload {
+            margin-bottom: 20px;
+        }
+
+        .logo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            overflow: hidden;
+        }
+
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-preview-text {
+            font-size: 40px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            display: none;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 15px;
+            background: #667eea;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .file-input-label:hover {
+            background: #5568d3;
+        }
+
+        .logo-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .logo-options button {
+            flex: 1;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease-in;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .remove-logo-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .logo {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .info-item {
+                padding: 15px 10px;
+            }
+
+            .info-item strong {
+                font-size: 18px;
+            }
+
+            .info-item span {
+                font-size: 12px;
+            }
+
+            .form-section {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                padding: 20px 15px;
+            }
+
+            .admin-panel {
+                padding: 30px 20px;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="admin-toggle">
+            <button class="admin-btn" onclick="toggleAdminPanel()">Admin Login</button>
+        </div>
+
+        <div class="card">
+            <!-- Registration Form Section -->
+            <div id="registrationSection">
+                <div class="header">
+                    <div class="logo-container">
+                        <div class="logo" id="displayLogo">
+                            <span class="logo-text">TBA</span>
+                        </div>
+                    </div>
+                    <h1 id="displayAcademyName">Thorn Birds Academy</h1>
+                    <p id="displayTagline">A Journey To Success</p>
+                </div>
+
+                <div class="course-info">
+                    <h2 style="text-align: center; color: #333; margin-bottom: 10px;">Spoken English Course</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong id="displayStartDate">8th Oct 2025</strong>
+                            <span>Course Starts</span>
+                        </div>
+                        <div class="info-item">
+                            <strong id="displayDuration">5 Months</strong>
+                            <span>Duration</span>
+                        </div>
+                        <div class="info-item">
+                            <strong id="displayAdmissionFee">₹300</strong>
+                            <span>Admission Fee</span>
+                        </div>
+                        <div class="info-item">
+                            <strong id="displayMonthlyFee">₹150/mo</strong>
+                            <span>Monthly Fee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div id="successMessage" class="success-message">
+                        Registration submitted successfully! Check your WhatsApp for confirmation.
+                    </div>
+                    <div id="errorMessage" class="error-message">
+                        Please fill in all required fields.
+                    </div>
+
+                    <form id="registrationForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number * (10 digits)</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" pattern="[0-9]{10}" placeholder="e.g., 9123745361" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address (Optional)</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Alternate Phone Number (Optional)</label>
+                            <input type="tel" id="phone" name="phone" pattern="[0-9]{10}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Address *</label>
+                            <textarea id="address" name="address" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="qualification">Educational Qualification *</label>
+                            <input type="text" id="qualification" name="qualification" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">Previous English Learning Experience (Optional)</label>
+                            <textarea id="experience" name="experience" placeholder="Optional"></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Submit Registration</button>
+                    </form>
+
+                    <a href="#" id="whatsappContactBtn" class="whatsapp-btn">
+                        <span>📱</span>
+                        <span>Contact Us on WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Contact Us</h3>
+                    <p id="displayAddress">Chakundi Thanthania Para, Dankuni, D.C.C, Hooghly, 712310</p>
+                    <p>WhatsApp: <a href="#" id="displayWhatsAppLink">9123745361</a></p>
+                </div>
+            </div>
+
+            <!-- Admin Panel Section -->
+            <div id="adminPanel" class="admin-panel">
+                <div id="adminLogin" class="admin-login">
+                    <h2>Admin Login</h2>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password">
+                    </div>
+                    <button onclick="adminLogin()" class="submit-btn">Login</button>
+                </div>
+
+                <div id="adminContent" class="admin-content">
+                    <div class="admin-header">
+                        <h2>Admin Panel</h2>
+                        <button onclick="adminLogout()" class="logout-btn">Logout</button>
+                    </div>
+
+                    <form id="adminForm">
+                        <div class="form-group">
+                            <label>Academy Logo</label>
+                            <div class="logo-preview" id="adminLogoPreview">
+                                <span class="logo-preview-text">TBA</span>
+                            </div>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="logoUpload" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" onchange="handleLogoUpload(event)">
+                                <label for="logoUpload" class="file-input-label">📁 Choose Logo Image</label>
+                            </div>
+                            <div class="logo-options">
+                                <button type="button" class="remove-logo-btn" onclick="removeLogo()">❌ Remove Logo</button>
+                            </div>
+                            <small style="color: #6c757d; display: block; margin-top: 8px;">Supported formats: JPG, PNG, GIF, WebP</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="academyName">Academy Name</label>
+                            <input type="text" id="academyName" value="Thorn Birds Academy">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tagline">Tagline</label>
+                            <input type="text" id="tagline" value="A Journey To Success">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logoText">Logo Text (if no image)</label>
+                            <input type="text" id="logoText" value="TBA" maxlength="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="startDate">Course Start Date</label>
+                            <input type="text" id="startDate" value="8th Oct 2025">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">Course Duration</label>
+                            <input type="text" id="duration" value="5 Months">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="admissionFee">Admission Fee (₹)</label>
+                            <input type="number" id="admissionFee" value="300">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="monthlyFee">Monthly Fee (₹)</label>
+                            <input type="number" id="monthlyFee" value="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactAddress">Contact Address</label>
+                            <textarea id="contactAddress">Chakundi Thanthania Para, Dankuni, D.C.C, Hooghly, 712310</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsappNumber">WhatsApp Contact Number (10 digits)</label>
+                            <input type="tel" id="whatsappNumber" value="9123745361" pattern="[0-9]{10}">
+                        </div>
+
+                        <button type="submit" class="submit-btn">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load saved settings from memory
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('academySettings') || '{}');
+            if (Object.keys(settings).length > 0) {
+                document.getElementById('displayAcademyName').textContent = settings.academyName || 'Thorn Birds Academy';
+                document.getElementById('displayTagline').textContent = settings.tagline || 'A Journey To Success';
+                
+                // Update logo
+                const logoElement = document.getElementById('displayLogo');
+                if (settings.logoImage) {
+                    logoElement.innerHTML = `<img src="${settings.logoImage}" alt="Logo">`;
+                } else {
+                    logoElement.innerHTML = `<span class="logo-text">${settings.logoText || 'TBA'}</span>`;
+                }
+                
+                document.getElementById('displayStartDate').textContent = settings.startDate || '8th Oct 2025';
+                document.getElementById('displayDuration').textContent = settings.duration || '5 Months';
+                document.getElementById('displayAdmissionFee').textContent = '₹' + (settings.admissionFee || '300');
+                document.getElementById('displayMonthlyFee').textContent = '₹' + (settings.monthlyFee || '150') + '/mo';
+                document.getElementById('displayAddress').textContent = settings.contactAddress || 'Chakundi Thanthania Para, Dankuni, D.C.C, Hooghly, 712310';
+                
+                const whatsappNum = settings.whatsappNumber || '9123745361';
+                document.getElementById('displayWhatsAppLink').textContent = whatsappNum;
+                document.getElementById('displayWhatsAppLink').href = `https://wa.me/91${whatsappNum}`;
+                document.getElementById('whatsappContactBtn').href = `https://wa.me/91${whatsappNum}?text=Hello! I want to know more about the Spoken English Course.`;
+            }
+        }
+
+        // Handle logo upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(file.type)) {
+                    alert('Please upload a valid image file (JPG, PNG, GIF, or WebP)');
+                    event.target.value = '';
+                    return;
+                }
+                
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size must be less than 5MB');
+                    event.target.value = '';
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoPreview = document.getElementById('adminLogoPreview');
+                    logoPreview.innerHTML = `<img src="${e.target.result}" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">`;
+                };
+                reader.onerror = function() {
+                    alert('Error reading file. Please try again.');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Remove logo
+        function removeLogo() {
+            const logoPreview = document.getElementById('adminLogoPreview');
+            const logoText = document.getElementById('logoText').value || 'TBA';
+            logoPreview.innerHTML = `<span class="logo-preview-text">${logoText}</span>`;
+            document.getElementById('logoUpload').value = '';
+        }
+
+        // Toggle admin panel
+        function toggleAdminPanel() {
+            const regSection = document.getElementById('registrationSection');
+            const adminPanel = document.getElementById('adminPanel');
+            
+            if (adminPanel.style.display === 'none' || !adminPanel.style.display) {
+                regSection.style.display = 'none';
+                adminPanel.style.display = 'block';
+            } else {
+                regSection.style.display = 'block';
+                adminPanel.style.display = 'none';
+                document.getElementById('adminLogin').style.display = 'block';
+                document.getElementById('adminContent').classList.remove('active');
+            }
+        }
+
+        // Admin login
+        function adminLogin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === '19121995') {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminContent').classList.add('active');
+                loadAdminSettings();
+            } else {
+                alert('Incorrect password!');
+            }
+        }
+
+        // Load admin settings
+        function loadAdminSettings() {
+            const settings = JSON.parse(localStorage.getItem('academySettings') || '{}');
+            if (Object.keys(settings).length > 0) {
+                document.getElementById('academyName').value = settings.academyName || 'Thorn Birds Academy';
+                document.getElementById('tagline').value = settings.tagline || 'A Journey To Success';
+                document.getElementById('logoText').value = settings.logoText || 'TBA';
+                document.getElementById('startDate').value = settings.startDate || '8th Oct 2025';
+                document.getElementById('duration').value = settings.duration || '5 Months';
+                document.getElementById('admissionFee').value = settings.admissionFee || '300';
+                document.getElementById('monthlyFee').value = settings.monthlyFee || '150';
+                document.getElementById('contactAddress').value = settings.contactAddress || 'Chakundi Thanthania Para, Dankuni, D.C.C, Hooghly, 712310';
+                document.getElementById('whatsappNumber').value = settings.whatsappNumber || '9123745361';
+                
+                // Load logo preview
+                const logoPreview = document.getElementById('adminLogoPreview');
+                if (settings.logoImage) {
+                    logoPreview.innerHTML = `<img src="${settings.logoImage}" alt="Logo">`;
+                } else {
+                    logoPreview.innerHTML = `<span class="logo-preview-text">${settings.logoText || 'TBA'}</span>`;
+                }
+            }
+        }
+
+        // Admin logout
+        function adminLogout() {
+            document.getElementById('adminPassword').value = '';
+            toggleAdminPanel();
+        }
+
+        // Handle admin form submission
+        document.getElementById('adminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const logoPreview = document.getElementById('adminLogoPreview');
+            const logoImg = logoPreview.querySelector('img');
+            
+            const settings = {
+                academyName: document.getElementById('academyName').value,
+                tagline: document.getElementById('tagline').value,
+                logoText: document.getElementById('logoText').value,
+                logoImage: logoImg ? logoImg.src : null,
+                startDate: document.getElementById('startDate').value,
+                duration: document.getElementById('duration').value,
+                admissionFee: document.getElementById('admissionFee').value,
+                monthlyFee: document.getElementById('monthlyFee').value,
+                contactAddress: document.getElementById('contactAddress').value,
+                whatsappNumber: document.getElementById('whatsappNumber').value
+            };
+
+            localStorage.setItem('academySettings', JSON.stringify(settings));
+            loadSettings();
+            alert('Settings saved successfully!');
+            adminLogout();
+        });
+
+        // Send WhatsApp confirmation message
+        function sendWhatsAppConfirmation(studentWhatsApp, studentName) {
+            const settings = JSON.parse(localStorage.getItem('academySettings') || '{}');
+            const academyName = settings.academyName || 'Thorn Birds Academy';
+            
+            const message = `🎉 Congratulations ${studentName}!
+
+Thank you for registering with ${academyName}!
+
+Your registration has been received successfully. We will contact you shortly with further details.
+
+Course Details:
+📅 Start Date: ${settings.startDate || '8th October 2025'}
+⏱️ Duration: ${settings.duration || '5 Months'}
+💰 Admission Fee: ₹${settings.admissionFee || '300'}
+💳 Monthly Fee: ₹${settings.monthlyFee || '150'}
+
+For any queries, feel free to contact us on WhatsApp.
+
+Welcome aboard! 🚀`;
+
+            const whatsappURL = `https://wa.me/91${studentWhatsApp}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Handle registration form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const whatsappNumber = document.getElementById('whatsapp').value;
+            const fullName = document.getElementById('fullName').value;
+            
+            const formData = {
+                fullName: fullName,
+                whatsapp: whatsappNumber,
+                email: document.getElementById('email').value || 'N/A',
+                phone: document.getElementById('phone').value || 'N/A',
+                dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
+                address: document.getElementById('address').value,
+                qualification: document.getElementById('qualification').value,
+                experience: document.getElementById('experience').value || 'N/A',
+                timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+            };
+
+            // GOOGLE SHEETS INTEGRATION - আপনার Web App URL এখানে দিন
+            const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVT7fMM7bpvmo8zNqwcaJXF9vETldAlCZ9JBiUcsLSO3k3fky-ZupVCvohvwCuYCrnBw/exec';
+            
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                console.log('Data sent to Google Sheets successfully');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });// Show success message
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('registrationForm').reset();
+
+            // Send WhatsApp confirmation after short delay
+            setTimeout(() => {
+                sendWhatsAppConfirmation(whatsappNumber, fullName);
+            }, 1000);
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+
+            // Here you would send the data to Google Sheets
+            // Instructions for this are provided below
+            console.log('Registration Data:', formData);
+        });
+
+        // Load settings on page load
+        window.addEventListener('load', loadSettings);
+    </script>
+</body>
+</html>
